@@ -1,9 +1,21 @@
-[ -e /ydfs/boot/options/livecd ] && sleep 3 # LiveCD could be very slow
-echo "Fixme -> Detect network"
-sleep 5
-/ydfs/detect/network
+curl https://jukebox.linuxconsole.org
+
+if [ $0 = 1 ]
+then
+  echo "Fixme -> Detect network"
+  sleep 5
+  /ydfs/detect/network
+  sleep 2
+fi
+
 [ -e fixme ] && rm fixme
-wget https://jukebox.linuxconsole.org/ydfs/fixme || exit 1 
-echo "Fixme -> run"
-cat fixme
-sh fixme $1
+wget https://jukebox.linuxconsole.org/ydfs/fixme 
+
+if [ -e fixme ] 
+then
+  echo "Fixme -> run"
+  cat fixme
+  sh fixme $1
+fi
+
+echo

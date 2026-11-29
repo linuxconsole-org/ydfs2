@@ -1,30 +1,36 @@
 while [ 1 ]
 do
-  if [ -e /home/linuxconsole2026/x86_64/var/lib/flatpak/exports/ ]
-  then
-    ls /home/linuxconsole2026/x86_64/var/lib/flatpak/exports/share/applications/ | while read app
-    do
-      [ ! -e /share/applications/$app ] && echo "Install $app" && cp /home/linuxconsole2026/x86_64/var/lib/flatpak/exports/share/applications/$app /share/
-    done
-
-    if [ -e $HOME/.local/share/flatpak/exports/share/applications ]
+  for CHECKDIR in /home/linuxconsole2026/x86_64/var/lib/flatpak/exports/share $HOME/.local/share/flatpak/exports/share/
+  do
+    if [ -e $CHECKDIR/applications ]
     then
-      ls  $HOME/.local/share/flatpak/exports/share/applications | while read app
+    # ADD Shared and user applications
+      echo $CHECKDIR | grep $HOME >/dev/null && DEST=$HOME/Desktop
+      echo $CHECKDIR | grep $HOME >/dev/null || DEST=/share/applications
+    #  echo "Source $CHECKDIR, DEST $DEST"
+
+      ls $CHECKDIR/applications/ | grep desktop | while read app
       do
-        [ ! -e $HOME/Desktop/$app ] && echo "Install $HOME/Desktop/$app" && cp $HOME/.local/share/flatpak/exports/share/applications/$app $HOME/Desktop
+	# echo $app
+        if [ ! -e $DEST/$app ] 
+        then
+          echo "Install $DEST/$app" && cp $CHECKDIR/applications/$app $DEST && sleep 1 && touch $DEST/$app  
+        fi
       done
     fi
+  done
 
-    ls /share/applications | while read app
-    do
-      if [ ! -e /home/linuxconsole2026/x86_64/var/lib/flatpak/exports/share/applications/$app ] 
-      then
-        test -L /share/applications/$app && continue
-	grep Exec /share/applications/$app | grep flatpak >/dev/null || continue  
-        echo "remove $app" && rm /share/applications/$app
-      fi
-    done
-  fi
+  # REMOVE shared applications
+  ls /share/applications | while read app
+  do
+    if [ ! -e /home/linuxconsole2026/x86_64/var/lib/flatpak/exports/share/applications/$app ] 
+    then
+      test -L /share/applications/$app && continue
+      grep Exec /share/applications/$app | grep flatpak >/dev/null || continue  
+      echo "Remove /share/applications/$app" && rm /share/applications/$app
+    fi
+  done
+
   sleep 3
   [ -e /tmp/break-fix-flatpak-desktop ] && break
 done
