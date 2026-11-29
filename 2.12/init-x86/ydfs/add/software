@@ -9,7 +9,7 @@ SOFT=$1
 which $1
 if [ $? = 0 ]
 then
-  $1
+  $1 $2
 else
   DBNAME=$(/busybox/bin/cat /ydfs-name)
   DBREL=$(/busybox/bin/cat /ydfs-release)
@@ -18,7 +18,7 @@ else
   wget https://jukebox.linuxconsole.org/ydfs/$FILE 
   if [ $? = 0 ]
   then
-    sh $FILE $1
+    sh $FILE $1 $2 
     rm $FILE
   else
 
