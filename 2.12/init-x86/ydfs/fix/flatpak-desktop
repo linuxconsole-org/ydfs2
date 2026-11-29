@@ -7,6 +7,14 @@ do
       [ ! -e /share/applications/$app ] && echo "Install $app" && cp /home/linuxconsole2026/x86_64/var/lib/flatpak/exports/share/applications/$app /share/
     done
 
+    if [ -e $HOME/.local/share/flatpak/exports/share/applications ]
+    then
+      ls  $HOME/.local/share/flatpak/exports/share/applications | while read app
+      do
+        [ ! -e $HOME/Desktop/$app ] && echo "Install $HOME/Desktop/$app" && cp $HOME/.local/share/flatpak/exports/share/applications/$app $HOME/Desktop
+      done
+    fi
+
     ls /share/applications | while read app
     do
       if [ ! -e /home/linuxconsole2026/x86_64/var/lib/flatpak/exports/share/applications/$app ] 
@@ -18,4 +26,5 @@ do
     done
   fi
   sleep 3
+  [ -e /tmp/break-fix-flatpak-desktop ] && break
 done
