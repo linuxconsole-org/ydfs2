@@ -5,8 +5,9 @@ HOME_FLATPAK=/home/linuxconsole2026/x86_64/var/lib/flatpak
 if [ -e /disk/flatpak.loop ]
 then
   echo "Enable /disk/flatpak.loop"
-  mount /disk/flatpak.loop $HOME_FLATPAK -o loop
-  [ -e /$HOME_FLATPAK/lost+found ] && rmdir $HOME_FLATPAK/lost+found
+  install -d /flatpak
+  mount /disk/flatpak.loop /flatpak -o loop
+  ln -s /flatpak $HOME_FLATPAK
 else
   if [ -e /media/ydfs/ydfs.cfg ]
   then
@@ -16,22 +17,8 @@ else
   fi
 fi 
 
-install -d $HOME_FLATPAK/root/.var/app
-install -d /root/.var
-ln -s  $HOME_FLATPAK/root/.var/app /root/.var/
+#install -d $HOME_FLATPAK/root/.var/app
+#install -d /root/.var
+#ln -s  $HOME_FLATPAK/root/.var/app /root/.var/
 
-#install -d /flatpak/home     
-#ls /home | while read home
-#do
-#   echo $home | grep linuxconsole && continue
-#  if [ ! -e /flatpak/home/$home ] 
-#  then
-#      mv /home/$home /flatpak/home && ln -s /flatpak/home/$home /home/$home
-#  else
-#      mv /home/$home /home/$home.old
-#      ln -s /flatpak/home/$home /home/$home
-#  fi
-# done   
-
-# Create needed folders
 flatpak remotes
