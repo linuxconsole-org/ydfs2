@@ -33,6 +33,8 @@ xset -dpms
 
 [ -e $HOME/.xdg-data-dir ] && . $HOME/.xdg-data-dir
 
+grep "geometry=100x30" /home/linuxconsole2026/mate/share/applications/mate-terminal.desktop || sed -i s@"Exec=mate-terminal@Exec=mate-terminal --geometry=100x30+200+200"@g /home/linuxconsole2026/mate/share/applications/mate-terminal.desktop
+
 [ -e /home/linuxconsole2026/x86_64/share/applications/org.gnome.Glade.desktop ] && rm /home/linuxconsole2026/x86_64/share/applications/org.gnome.Glade.desktop
 
 echo XDG_DATA_DIRS $XDG_DATA_DIRS
