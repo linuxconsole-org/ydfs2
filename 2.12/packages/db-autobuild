@@ -130,6 +130,8 @@ else
 
   [ -e src/libwebp.pc.in ] && rm CMakeLists.txt
 
+  [ -e usr/bin/fastfetch ] && cp usr/bin/fastfetch $PREFIX/bin && touch buildok-$ARCH && exit 0
+
   # geonkick
   [ -e src/redkite/tools ] && ln -s $HOME/$ARCH/include/cairo src/redkite/tools/
   [ -e src/redkite/tools ] && ln -s $HOME/$ARCH/include/jack src/redkite/include/

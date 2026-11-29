@@ -33,4 +33,6 @@ xset -dpms
 
 [ -e $HOME/.xdg-data-dir ] && . $HOME/.xdg-data-dir
 
+[ -e /home/linuxconsole2026/x86_64/share/applications/org.gnome.Glade.desktop ] && rm /home/linuxconsole2026/x86_64/share/applications/org.gnome.Glade.desktop
+
 echo XDG_DATA_DIRS $XDG_DATA_DIRS
