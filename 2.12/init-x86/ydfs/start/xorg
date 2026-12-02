@@ -3,10 +3,30 @@
 . /etc/profile
 install -d /etc/X11/xorg.conf.d/ 
 
+function start_lxdm
+{
+
+lxdm &
+
+while [ ! -e /tmp/stop-lxdm ]
+do
+   sleep 5
+   RESTARTLXDM=
+   grep lxdm-greeter-gtk /var/log/lxdm.log | grep 'cannot open display: :0' && RESTARTLXDM=OK
+   if [ "$RESTARTLXDM" = "OK" ]
+   then
+      killall -9 lxdm-binary 
+      killall -9 X
+      sleep 2 
+      rm /var/log/lxdm.log
+      lxdm &
+   fi
+done
+
+}
 # Fix bad lxdm startup
 
-grep xhost /etc/lxdm/LoginReady || echo 'xhost +local:
-' >> /etc/lxdm/LoginReady
+grep xhost /etc/lxdm/LoginReady || echo 'xhost + local:' >> /etc/lxdm/LoginReady
 
 echo 'Section "InputClass"
         Identifier "joystick catchall"
@@ -138,7 +158,7 @@ then
   # /ydfs/config/dev
   [ -e $HOME/.config/ydfs/lang ] && . $HOME/.config/ydfs/lang
   [ "$lang" = "french" ] && export LC_ALL=fr_FR.UTF8 && export LANG=fr_FR.UTF8
-  lxdm
+  start_lxdm
   if [ $? != 0 ]
   then
     AMD=""
@@ -152,7 +172,7 @@ then
       Driver "radeon"
       EndSection
     ' > /etc/X11/xorg.conf.d/radeon.conf
-    lxdm
+    start_lxdm
     fi
   fi 
 else
@@ -188,6 +208,6 @@ fi
   then
     [ -e $HOME/.config/ydfs/lang ] && . $HOME/.config/ydfs/lang
     [ "$lang" = "french" ] && export LC_ALL=fr_FR.UTF8 && export LANG=fr_FR.UTF8
-    lxdm
+    start_lxdm
   fi
 fi

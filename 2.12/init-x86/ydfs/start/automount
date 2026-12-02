@@ -117,8 +117,8 @@ do
 	echo "OK"
 done
 
-[ ! -e /etc/polkit-1/rules.d/disk.rule ] && install -d /etc/polkit-1/rules.d && echo ' polkit.addRule(function(action, subject) {
+[ ! -e /etc/polkit-1/rules.d/disk.rule ] && install -d /etc/polkit-1/rules.d && echo 'polkit.addRule(function(action, subject) {
     if ((action.id == "org.freedesktop.udisks2.filesystem-mount") && subject.isInGroup("wheel")) {
         return polkit.Result.YES;
     }
-}); ' > /etc/polkit-1/rules.d/disk.rule
+});' > /etc/polkit-1/rules.d/disk.rule
