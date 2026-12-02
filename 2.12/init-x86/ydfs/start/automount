@@ -116,3 +116,9 @@ do
 	/ntfs-3g -o remove_hiberfile /media/$device 2>/dev/null || mount /dev/$device /media/$device -o rw 2>/dev/null || continue
 	echo "OK"
 done
+
+[ ! -e /etc/polkit-1/rules.d/disk.rule ] && install -d /etc/polkit-1/rules.d && echo ' polkit.addRule(function(action, subject) {
+    if ((action.id == "org.freedesktop.udisks2.filesystem-mount") && subject.isInGroup("wheel")) {
+        return polkit.Result.YES;
+    }
+}); ' > /etc/polkit-1/rules.d/disk.rule

@@ -42,9 +42,6 @@ then
     done
   fi
 
-  echo -n " unmute .. "
-  amixer -q sset Master 80% unmute
-
   aplay -q /usr/share/sounds/alsa/Front_Center.wav 2>/dev/null || ENABLE_DUMMY=OK 
 
   if [ "$ENABLE_DUMMY=OK" ]
@@ -54,6 +51,10 @@ then
     CARD=$(cat /proc/asound/cards  | grep Dummy | cut -d' ' -f2)
     echo -e "defaults.pcm.card $CARD \ndefaults.ctl.card $CARD" > /etc/asound.conf
   fi
+  
+  echo -n " unmute .. "
+  amixer -q sset Master 80% unmute
+
 
 #  amixer -q sset Speaker 80% unmute
 else

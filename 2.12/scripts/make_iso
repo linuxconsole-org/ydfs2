@@ -73,17 +73,17 @@ menuentry "'$DISTRONAME' LiveUSB" {
 
 DISTRONAME=$DISTRONAME python3 scripts/print-locale-options.py grub-boot
 
+for bootoption in fixusb fixme text xterm nonvidia
+do
 echo '
-menuentry "'$DISTRONAME' LiveUSB fixusb" {
+menuentry "'$DISTRONAME' LiveUSB '$bootoption'" {
 	set gfxpayload=keep
-	linux	/isolinux/kernel quiet liveusb ISOPATH=$iso_path fixusb ---
+	linux	/isolinux/kernel quiet liveusb ISOPATH=$iso_path '$bootoption' ---
 	initrd	/isolinux/initramfs
-}
-menuentry "'$DISTRONAME' LiveUSB text" {
-	set gfxpayload=keep
-	linux	/isolinux/kernel quiet liveusb ISOPATH=$iso_path text ---
-	initrd	/isolinux/initramfs
-}
+}'
+done
+
+echo '
 menuentry "'$DISTRONAME' LiveUSB rescue" {
 	set gfxpayload=keep
 	linux	/isolinux/kernel quiet liveusb ISOPATH=$iso_path rdinit=/rescue ---

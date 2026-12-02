@@ -49,3 +49,4 @@ pulse:x:110:
 vboxusers:x:111:
 colord:x:112:
 avahi:x:113:
+wheel:x:114:

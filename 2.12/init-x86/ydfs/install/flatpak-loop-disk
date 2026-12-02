@@ -11,19 +11,19 @@ FULLGSIZE=$(expr $FULLSIZE / 1000)
 echo "$FREEGSIZE""Go"" / ""$FULLGSIZE""Go"
 
 
-[ -e /media/MultiOS-EFI/ ] && [ -e /disk/MultiOS-USB/ ] && INSTALL_FLATPAK_LOOP=OK
+[ -e /disk/MultiOS-USB/ ] && INSTALL_FLATPAK_LOOP=OK
 [ -e /ventoy ] && [ -e /dev/dm-1 ]&& INSTALL_FLATPAK_LOOP=OK
 
 if [ "$INSTALL_FLATPAK_LOOP" = "OK" ] && [ ! -e /disk/flatpak.loop ]
 then
-	LOOPSIZE=$(zenity --scale --value=$FREEGSIZE --min-value=1 --max-value=$FREEGSIZE --step=1 --text="Gb for loop")
+  LOOPSIZE=$(zenity --scale --value=$FREEGSIZE --min-value=1 --max-value=$FREEGSIZE --step=1 --text="Gb for loop")
   zenity --question --text="Are you sure to create $LOOPSIZE Gb ?" &>/dev/null
   ans=$?
   echo $ans  
   [ "$ans" != "0" ] && exit 1
 
-  echo "Enable $ans""G loopback file on /disk/flatpak.loop"
-  fallocate -l $ans"G" /disk/flatpak.loop
-  mke2fs -F -j /disk/flatpak.loop && zenity --info --text="$ans""G loopback file on /disk/flatpak.loop created successfully" && exit 0
+  echo "Enable $LOOPSIZE""G loopback file on /disk/flatpak.loop"
+  dd if=/dev/zero bs=1G count=$LOOPSIZE of=/disk/flatpak.loop
+  mke2fs -F -j /disk/flatpak.loop && zenity --info --text="$LOOPSIZE""G loopback file on /disk/flatpak.loop created successfully" && exit 0
   zenity --info --text="Failed !"
 fi

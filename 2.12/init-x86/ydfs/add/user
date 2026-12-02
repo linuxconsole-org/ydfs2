@@ -25,7 +25,7 @@ fi
 MESSAGE="User login :"
 [ "$LANG" = "fr_FR.UTF8" ] && MESSAGE="Login de l'utilisateur à créér :"
 user=$(zenity --entry --text="$MESSAGE" 2>/dev/null)
-useradd --groups tty,users,audio,video,root,vboxusers,pulse,lpadmin,lp,disk,colord $user 2>/tmp/useradd.log
+useradd --groups wheel,tty,users,audio,video,root,vboxusers,pulse,lpadmin,lp,disk,colord $user 2>/tmp/useradd.log
 if [ $? != 0 ]
 then
   MESSAGE="Error while creating $user"
