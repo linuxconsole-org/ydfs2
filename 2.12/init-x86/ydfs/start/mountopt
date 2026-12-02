@@ -20,10 +20,10 @@ then
  mount -t overlay overlay -oindex=off,lowerdir=/ydfs/modules/$MODULE,upperdir=$DBDATADIR/updir-$MODULE,workdir=$DBDATADIR/work-$MODULE $HOME_DIBAB/$MODULE # || ash
  for subdir in bin lib share/applications share/pixmaps 
  do
-   [ ! -e /ydfs/modules/$MODULE/$subdir ] && continue
+   [ ! -e $HOME_DIBAB/$MODULE/$subdir ] && continue
    ls /ydfs/modules/$MODULE/$subdir | while read file
    do
-     [ ! -e /$subdir/$file ] && ln -s  /ydfs/modules/$MODULE/$subdir/$file /$subdir/$file
+     [ ! -e /$subdir/$file ] && ln -s  $HOME_DIBAB/$MODULE/$subdir/$file /$subdir/$file
    done
  done
  for subdir in share/icons/hicolor/48x48/apps share/icons/hicolor/128x128/apps
