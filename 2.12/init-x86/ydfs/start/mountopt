@@ -18,22 +18,25 @@ then
  install -d $DBDATADIR/updir-$MODULE
  mount /media/ydfs/modules/$MODULE-$ARCH.squashfs /ydfs/modules/$MODULE
  mount -t overlay overlay -oindex=off,lowerdir=/ydfs/modules/$MODULE,upperdir=$DBDATADIR/updir-$MODULE,workdir=$DBDATADIR/work-$MODULE $HOME_DIBAB/$MODULE # || ash
- for subdir in bin lib share/applications share/pixmaps 
+
+for subdir in bin lib share/applications share/pixmaps 
  do
    [ ! -e $HOME_DIBAB/$MODULE/$subdir ] && continue
-   ls /ydfs/modules/$MODULE/$subdir | while read file
+   ls $HOME_DIBAB/$MODULE/$subdir | while read file
    do
-     [ ! -e /$subdir/$file ] && ln -s  $HOME_DIBAB/$MODULE/$subdir/$file /$subdir/$file
+     [ ! -e /$subdir/$file ] && ln -s $HOME_DIBAB/$MODULE/$subdir/$file /$subdir/$file
    done
  done
+
  for subdir in share/icons/hicolor/48x48/apps share/icons/hicolor/128x128/apps
  do
    [ ! -e /ydfs/modules/$MODULE/$subdir ] && continue
-   ls /ydfs/modules/$MODULE/$subdir | while read file
+   ls $HOME_DIBAB/$MODULE/$subdir | while read file
    do
-     [ ! -e /share/pixmaps/$file ] && ln -s /ydfs/modules/$MODULE/$subdir/$file /share/pixmaps
+     [ ! -e /share/pixmaps/$file ] && ln -s $HOME_DIBAB/$MODULE/$subdir/$file /share/pixmaps
    done
  done
+
  if [ "$module" = kde ]
  then
    ls /ydfs/modules/kde/lib/plugins/ | while read plugin

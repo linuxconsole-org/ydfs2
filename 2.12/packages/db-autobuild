@@ -2418,6 +2418,7 @@ ln -sf $PREFIX/bin/2H4U .
   fi
   if [ -e bin/frozen-bubble ]
 	then
+    sed -e 's|-Werror||' -i inc/My/Builder.pm
 	  perl Build.PL||exit $?
 	  perl Build install destdir=$HOME/frozen-bubble ||exit $?
 	  /usr/bin/install -d $PREFIX/bin
