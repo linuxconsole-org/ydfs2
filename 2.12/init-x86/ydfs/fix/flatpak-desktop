@@ -5,16 +5,27 @@ do
     if [ -e $CHECKDIR/applications ]
     then
     # ADD Shared and user applications
+    # User app
       echo $CHECKDIR | grep $HOME >/dev/null && DEST=$HOME/Desktop
+    # System app
       echo $CHECKDIR | grep $HOME >/dev/null || DEST=/share/applications
     #  echo "Source $CHECKDIR, DEST $DEST"
 
       ls $CHECKDIR/applications/ | grep desktop | while read app
       do
-	# echo $app
-        if [ ! -e $DEST/$app ] 
+        if [ ! -e $DEST/$app ] && [ "$DEST" = "/share/applications" ]
         then
           echo "Install $DEST/$app" && cp $CHECKDIR/applications/$app $DEST && sleep 1 && touch $DEST/$app  
+        fi
+        if [ ! -e $DEST/$app ] && [ "$DEST" = "$HOME/Desktop" ]
+        then
+          install -d $HOME/.tmp/user-desktop
+          if [ ! -e $HOME/.tmp/user-desktop/$app ]
+          then
+             echo "Install $DEST/$app" && cp $CHECKDIR/applications/$app $DEST && sleep 1 && touch $DEST/$app && touch $HOME/.tmp/user-desktop/$app
+          else
+             echo "$HOME/.tmp/user-desktop/$app exists"
+          fi
         fi
       done
     fi

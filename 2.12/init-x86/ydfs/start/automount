@@ -34,7 +34,10 @@ ACTION=="remove", ENV{dir_name}!="", RUN+="/busybox/bin/umount -l /media/%E{dir_
 # Exit
 LABEL="media_by_label_auto_mount_end"
 
-' > /usr/lib/udev/rules.d/11-media-by-label-auto-mount.rules
+' > /dev/null
+
+# No more needed
+# ' > /usr/lib/udev/rules.d/11-media-by-label-auto-mount.rules
 
 echo '
 KERNEL!="nvme0n1p[1-9]", GOTO="media_by_label_auto_mount_end"

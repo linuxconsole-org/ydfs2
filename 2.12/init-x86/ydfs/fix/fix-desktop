@@ -17,12 +17,15 @@ fi
 
 [ ! -e $HOME/.local/share/icons/org.flameshot.Flameshot.png ] && install -d $HOME/.local/share/icons && cp /usr/share/icons/hicolor/48x48/apps/org.flameshot.Flameshot.png $HOME/.local/share/icons
 
+export XDG_DATA_DIRS=$XDG_DATA_DIRS:$HOME/.var/app/com.valvesoftware.Steam/.local/share
+
 ls /ydfs/modules/ |while read module
 do
   [ ! -e /ydfs/modules/$module/share/applications ] && continue
   echo $XDG_DATA_DIRS | grep $HOME_DIBAB/$module/share >/dev/null || export XDG_DATA_DIRS=$XDG_DATA_DIRS:$HOME_DIBAB/$module/share
   echo "XDG_DATA_DIRS=$XDG_DATA_DIRS" > $HOME/.xdg-data-dir
 done
+
 
 xset s off
 xset -dpms
@@ -38,6 +41,7 @@ grep "geometry=100x30" /home/linuxconsole2026/mate/share/applications/mate-termi
 # Needs systemd
 rm /home/linuxconsole2026/mate/share/applications/mate-time-admin.desktop
 
+# Not useful
 [ -e /home/linuxconsole2026/x86_64/share/applications/org.gnome.Glade.desktop ] && rm /home/linuxconsole2026/x86_64/share/applications/org.gnome.Glade.desktop
 
 echo XDG_DATA_DIRS $XDG_DATA_DIRS
