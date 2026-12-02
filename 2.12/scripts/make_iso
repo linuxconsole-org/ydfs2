@@ -39,7 +39,7 @@ menuentry "'$DISTRONAME'" {
 '
 DISTRONAME=$DISTRONAME python3 scripts/print-locale-options.py grub-boot
 
-for bootoption in fixusb fixme text xterm
+for bootoption in fixusb fixme text xterm nonvidia
 do
 echo '
 menuentry "'$DISTRONAME' : '$bootoption' boot" {

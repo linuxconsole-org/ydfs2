@@ -24,9 +24,10 @@ EndSection
 ' > /etc/X11/xorg.conf.d/kb.conf
 
 NVIDIA=""
-if [ ! -e /ydfs/boot/options/nonvidiafix ]
+
+if [ ! -e /ydfs/boot/options/nonvidia ]
 then
-  lspci | grep VGA | grep NVIDIA && lsmod | grep nvidia && NVIDIA=OK
+  lspci | grep VGA | grep NVIDIA && lsmod | grep nvidia_drm && NVIDIA=OK
 
   if [ "$NVIDIA" == "OK" ]
   then
