@@ -1,0 +1,1 @@
+/home/linuxconsole2026/x86_64/bin/flatpak run --branch=stable --arch=x86_64 --command=/app/bin/steam com.valvesoftware.Steam $1
