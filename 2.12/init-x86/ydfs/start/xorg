@@ -3,6 +3,10 @@
 . /etc/profile
 install -d /etc/X11/xorg.conf.d/ 
 
+# Fix bad lxdm startup
+
+grep xhost /etc/lxdm/LoginReady || echo 'xhost +local:
+' >> /etc/lxdm/LoginReady
 
 echo 'Section "InputClass"
         Identifier "joystick catchall"
