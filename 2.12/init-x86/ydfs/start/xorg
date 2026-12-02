@@ -18,9 +18,10 @@ do
       killall -9 lxdm-binary 
       killall -9 X
       sleep 2 
-      rm /var/log/lxdm.log
+      mv /var/log/lxdm.log /var/log/lxdm.$$.log
       lxdm &
    fi
+   grep "free session" /var/log/lxdm.log && break
 done
 
 }
