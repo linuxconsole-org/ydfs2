@@ -484,7 +484,10 @@ echo $ARCHIVE | grep virglrenderer && LC_CONFIGURE_OPTS="  -Dvenus-experimental=
             --disable-mono    \
             --disable-monodoc    \
             --disable-python     \
-	          --disable-qt5 --disable-gtk  --disable-pygtk \
+	          --disable-qt5 \
+            --disable-gtk \
+            --disable-gtk-3 \
+            --disable-pygtk \
             --enable-core-docs   \
             --disable-libsystemd \
             --with-distro=none "

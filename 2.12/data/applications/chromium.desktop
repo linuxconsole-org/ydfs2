@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Name=chromium
+GenericName=Chromium
+Exec=chromium %U
+Terminal=false
+Icon=chromium
+Type=Application
+Categories=Network
