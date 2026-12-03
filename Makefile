@@ -114,6 +114,9 @@ games:
 music:
 	$(CMD) music-docker
 
+chromium:
+	$(CMD) chromium-docker
+
 nvidia:
 	$(CMD) nvidia-docker
 

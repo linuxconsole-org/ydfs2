@@ -128,6 +128,20 @@ else
 	done
   fi
 
+  if [ -e chrome-wrapper ]
+  then
+    echo "Install Chromium on $PREFIX/"
+    install -d $PREFIX/bin
+    install -d $PREFIX/share/applications
+    install -d $PREFIX/share/pixmaps
+    install -d $PREFIX/chrome
+    cp -a * $PREFIX/chrome
+    ln -s $PREFIX/chrome/chrome $PREFIX/bin/google-chrome
+    cp $HOME_DIBAB/opkg/chrome/usr/share/applications/chrome.desktop $PREFIX/share/applications || exit 1
+    cp $HOME_DIBAB/opkg/chrome/usr/share/pixmaps/google-chrome.png $PREFIX/share/pixmaps || exit 2
+    touch buildok-$ARCH
+  fi
+
   [ -e src/libwebp.pc.in ] && rm CMakeLists.txt
 
   [ -e usr/bin/fastfetch ] && cp usr/bin/fastfetch $PREFIX/bin && touch buildok-$ARCH && exit 0
