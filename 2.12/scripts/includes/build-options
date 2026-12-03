@@ -110,6 +110,7 @@ echo $ARCHIVE | grep samba-4 &&  LC_CONFIGURE_OPTS="--with-system-mitkrb5 --with
 echo $ARCHIVE | grep NetworkManager-strongswan &&  LC_CONFIGURE_OPTS="--disable-static --disable-more-warnings \
     --without-libnm-glib "
 echo $ARCHIVE | grep pcsc-lite &&  LC_CONFIGURE_OPTS="--disable-libsystemd"
+echo $ARCHIVE | grep atril-1 &&  LC_CONFIGURE_OPTS="--disable-synctex"
 echo $ARCHIVE | grep libodfgen &&  LC_CONFIGURE_OPTS="--disable-werror"
 echo $ARCHIVE | grep assimp/assimp &&  LC_CONFIGURE_OPTS="-DASSIMP_WARNINGS_AS_ERRORS=OFF"
 echo $ARCHIVE | grep warzone2100 &&  LC_CONFIGURE_OPTS="-DWARNINGS_AS_ERRORS=OFF -DWZ_ENABLE_WARNINGS_AS_ERRORS=OFF"
