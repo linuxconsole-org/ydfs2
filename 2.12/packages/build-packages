@@ -299,7 +299,7 @@ fi
         if [ "$TAG" != "" ] && [ ! -e $SOURCE_DIR ] 
         then
 	  echo "Tag is $TAG"
-	  git clone -q --branch=$TAG --depth=1 -q `echo $ARCHIVE |cut -d'#' -f1` || exit 10
+	  git clone -q --branch="$TAG" --depth=1 -q `echo $ARCHIVE |cut -d'#' -f1` || exit 10
 	  # git show
         fi
 

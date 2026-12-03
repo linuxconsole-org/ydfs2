@@ -42,9 +42,12 @@ then
     done
   fi
 
-  aplay -q /usr/share/sounds/alsa/Front_Center.wav 2>/dev/null || ENABLE_DUMMY=OK 
+  if [ ! -e /etc/asound.conf ] 
+  then
+    aplay -q /usr/share/sounds/alsa/Front_Center.wav 2>/dev/null || ENABLE_DUMMY=OK 
+  fi
 
-  if [ "$ENABLE_DUMMY=OK" ]
+  if [ "$ENABLE_DUMMY" = "OK" ]
   then
     echo "Enable dummy"
     modprobe snd-dummy

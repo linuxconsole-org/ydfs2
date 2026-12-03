@@ -40,4 +40,6 @@ EOF
 
 [ -e /usr/etc/ssh/ssh_host_rsa_key ] && /usr/sbin/sshd
 
+/usr/sbin/avahi-daemon
+
 /ydfs/detect/wireless

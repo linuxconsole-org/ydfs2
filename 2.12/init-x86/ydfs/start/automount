@@ -121,4 +121,10 @@ done
     if ((action.id == "org.freedesktop.udisks2.filesystem-mount") && subject.isInGroup("wheel")) {
         return polkit.Result.YES;
     }
-});' > /etc/polkit-1/rules.d/disk.rule
+});
+polkit.addRule(function(action, subject) {
+    if ((action.id == "org.freedesktop.udisks2.eject-media") && subject.isInGroup("wheel")) {
+        return polkit.Result.YES;
+    }
+});
+' > /etc/polkit-1/rules.d/disk.rule

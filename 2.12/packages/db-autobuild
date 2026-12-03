@@ -375,7 +375,11 @@ if [ -e minetest.conf.example ]
         touch buildok-$ARCH
         exit 0
   fi    
+
+  [ -e fontconfig.pc.in ] && rm autogen.sh # Use Meson
+  [ -e fontconfig.pc.in ] && rm configure # Use Meson
   [ -e lirc.pc.in ] && rm configure
+
   pwd | grep mesa-demos && rm configure
 
   if [ -e src/libXNVCtrl/utils.mk ]
@@ -1301,6 +1305,7 @@ pwd && sleep 5
     pwd && ACLOCAL_FLAGS="-I $PREFIX/share/aclocal -I $HOME/$ARCH/share/aclocal -I $HOME/opkg/share/aclocal " ACLOCAL="aclocal $ACLOCAL_FLAGS " 
     echo "Run autogen.sh with PATH:$PATH ACLOCAL:$ACLOCAL ACLOCAL_FLAGS:$ACLOCAL_FLAGS" 
     export ACLOCAL_PATH="$HOME/$ARCH/share/aclocal:$HOME/opkg/share/aclocal:$HOME/opkg/share/aclocal"
+  [ -e po/Makefile.in.in ] && grep 'GETTEXT_MACRO_VERSION = 0.19' po/Makefile.in.in && echo "FIX GETTEXT_MACRO_VERSION = 0.19" && sed -e 's/GETTEXT_MACRO_VERSION = 0.19/GETTEXT_MACRO_VERSION = 0.20/' -i po/Makefile.in.in
   [ -e po/Makefile.in.in ] && grep 'GETTEXT_MACRO_VERSION = 0.19' po/Makefile.in.in && echo "FIX GETTEXT_MACRO_VERSION = 0.19" && sed -e 's/GETTEXT_MACRO_VERSION = 0.19/GETTEXT_MACRO_VERSION = 0.20/' -i po/Makefile.in.in
     NOCONFIGURE=1 bash autogen.sh # || exit 3
   [ -e po/Makefile.in.in ] && grep 'GETTEXT_MACRO_VERSION = 0.19' po/Makefile.in.in && echo "FIX GETTEXT_MACRO_VERSION = 0.19" && sed -e 's/GETTEXT_MACRO_VERSION = 0.19/GETTEXT_MACRO_VERSION = 0.20/' -i po/Makefile.in.in

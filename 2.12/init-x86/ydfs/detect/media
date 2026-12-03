@@ -46,6 +46,12 @@ do
           find /sys |grep $device|grep usb >/dev/null || continue
           echo " Using $device as LiveUSB"
         fi
+
+        if [ -e /ydfs/boot/options/nohdmodule  ]
+        then
+          [ $(cat /sys/class/block/$device/removable) = "0" ] && echo "$device is HD, skipping" && continue
+        fi
+
 	# /ntfs-3g -o remove_hiberfile /dev/$device /disk 2>/dev/null || mount /dev/$device /disk -o rw,subvol=@ || mount /dev/$device /disk -o rw 2>/dev/null || continue
 	/ntfs-3g -o remove_hiberfile /dev/$device /disk 2>/dev/null || mount /dev/$device /disk -o rw 2>/dev/null || continue
 	# Wubi

@@ -15,7 +15,11 @@ echo 0 > /proc/sys/kernel/dmesg_restrict
 chown root:root /home/linuxconsole2026/x86_64/libexec/sudo/sudoers.so
 chown root:root /home/linuxconsole2026/x86_64/etc/sudo/sudoers
 chown root:root /home/linuxconsole2026/x86_64/etc/sudo/sudoers.d
+
 chmod +s /home/linuxconsole2026/x86_64/bin/sudo
+chmod +s /home/linuxconsole2026/x86_64/lib/polkit-1/polkit-agent-helper-1
+
+setcap cap_ipc_lock=+ep `which gnome-keyring-daemon`
 
 grep NOPASSWD /etc/sudoers | echo '%sudo ALL=(ALL) NOPASSWD:ALL' >> /etc/sudoers
 
