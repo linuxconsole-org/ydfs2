@@ -184,7 +184,7 @@ iso: isodep wineprogs ${ISOPATH} # sleep
 metalink:
 	bash scripts/iso_to_metalink
 
-${ISOPATH}: scripts/make_iso ${HOME}/ydfs/build-${ARCH}/${INITRAMFS} ${LCMBUILD}/${ARCH}.squashfs ${LCMBUILD}/nvidia-${ARCH}.squashfs ${LCMBUILD}/firmware-${ARCH}.squashfs ${LCMBUILD}/mate-${ARCH}.squashfs # config.ini #  ${LCMBUILD}
+${ISOPATH}: scripts/make_iso ${HOME}/ydfs/build-${ARCH}/${INITRAMFS} ${LCMBUILD}/${ARCH}.squashfs ${LCMBUILD}/nvidia-${ARCH}.squashfs ${LCMBUILD}/firmware-${ARCH}.squashfs ${LCMBUILD}/mate-${ARCH}.squashfs ${LCMBUILD}/chromium-${ARCH}.squashfs 
 	bash scripts/make_iso
 
 config.ini:
