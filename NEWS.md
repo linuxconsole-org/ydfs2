@@ -1,10 +1,16 @@
 # YDFS - What is new in 2.12 release
 
+> Flatpak is now available 
+
 > Opkg Gui (gtk)
 
 > Nividia driver (620.73.04)
 
+> Chromium module
+
 > New Apt wrapper 
+
+> Now it is to install on hard disk (UEFI /Legacy)
 
 ## Compatible with MultiOS-USB
 
@@ -119,7 +125,7 @@
 
 > By writing a /ydfs/wireless.cfg file on the USB key, Wireless network will be up at statup
 
-## Installation easier in dual boot
+## Installation scripts for dual boot
 
 Scripts have been successufuly tested on [Linux Mint] (https://raw.githubusercontent.com/linuxconsole-org/ydfs2/refs/heads/2.12/addons/install-with-grub.sh) and [Catchy OS] (https://github.com/linuxconsole-org/ydfs2/blob/2.12/addons/install-with-limine.sh)
 

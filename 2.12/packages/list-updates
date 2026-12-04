@@ -3,7 +3,6 @@ https://github.com/avahi/nss-mdns/releases/download/v0.15.1/nss-mdns-0.15.1.tar.
 http://0pointer.de/lennart/projects/libdaemon/libdaemon-0.14.tar.gz
 git://github.com/avahi/avahi#tag=v0.9-rc5
 https://ftp.gnu.org/gnu/wget/wget-1.25.0.tar.gz
-https://gitlab.freedesktop.org/api/v4/projects/890/packages/generic/fontconfig/2.18.4/fontconfig-2.18.4.tar.xz
 https://github.com/fastfetch-cli/fastfetch/releases/download/2.72.0/fastfetch-linux-amd64.tar.gz
 https://www.gnupg.org/ftp/gcrypt/libgpg-error/libgpg-error-1.46.tar.bz2
 https://www.gnupg.org/ftp/gcrypt/libksba/libksba-1.6.3.tar.bz2
@@ -21,5 +20,7 @@ https://github.com/flameshot-org/flameshot/archive/refs/tags/v12.1.0/flameshot-1
 lp:libappindicator
 # mate panel
 https://github.com/mesonbuild/meson/releases/download/1.12.1/meson-1.12.1.tar.gz
+# https://download-mirror.savannah.gnu.org/releases/freetype/freetype-2.15.0.tar.xz
+# https://gitlab.freedesktop.org/api/v4/projects/890/packages/generic/fontconfig/2.18.4/fontconfig-2.18.4.tar.xz
 https://download.gnome.org/sources/gobject-introspection/1.86/gobject-introspection-1.86.0.tar.xz
 git://gitlab.gnome.org/GNOME/glib.git#tag=2.84.4

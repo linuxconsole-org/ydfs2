@@ -218,7 +218,8 @@ clean-opkg:
 clean:
 	bash scripts/make_clean
 uninstall:
-	bash scripts/uninstall-package avahi
+	bash scripts/uninstall-package fontconfig-2.18.4
+
 ifeq ($(ARCH),x86)
 	rm ${ISOPATH}
 	rm ${LCMBUILD}/*
