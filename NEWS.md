@@ -101,6 +101,14 @@
 
 > SuperTuxKart 1.4
 
+## Tools
+
+> Fastfetch display system info in bash terminal
+
+> Docker can be installed with scripts
+
+> Ssh server can be enabled
+
 ## Kernel config based on Arch linux
 
 > To improve hardware compatilibity
