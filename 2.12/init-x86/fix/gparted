@@ -1,8 +1,11 @@
 # To disable remounting while running gparted
-mv /usr/lib/udev/rules.d/11-media-by-label-auto-mount.rules /root
+# mv /usr/lib/udev/rules.d/11-media-by-label-auto-mount.rules /root
+
+rm /usr/lib/udev/rules.d/11-media-by-label-auto-mount.rules
+
 udevadm trigger --action=add
 
 $HOME_DIBAB/$ARCH/sbin/gpartedbin 
 
-mv /root/11-media-by-label-auto-mount.rules /usr/lib/udev/rules.d/11-media-by-label-auto-mount.rules
+cp /ydfs/modules/x86_64/lib/udev/rules.d/11-dm-lvm.rules /usr/lib/udev/rules.d/11-media-by-label-auto-mount.rules
 udevadm trigger --action=add
