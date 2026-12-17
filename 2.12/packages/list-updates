@@ -21,6 +21,6 @@ lp:libappindicator
 # mate panel
 https://github.com/mesonbuild/meson/releases/download/1.12.1/meson-1.12.1.tar.gz
 # https://download-mirror.savannah.gnu.org/releases/freetype/freetype-2.15.0.tar.xz
-# https://gitlab.freedesktop.org/api/v4/projects/890/packages/generic/fontconfig/2.18.4/fontconfig-2.18.4.tar.xz
 https://download.gnome.org/sources/gobject-introspection/1.86/gobject-introspection-1.86.0.tar.xz
 git://gitlab.gnome.org/GNOME/glib.git#tag=2.84.4
+https://gitlab.freedesktop.org/api/v4/projects/890/packages/generic/fontconfig/2.18.4/fontconfig-2.18.4.tar.xz
