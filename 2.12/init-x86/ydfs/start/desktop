@@ -49,6 +49,7 @@ function start_plasma
 function start_mate
 {
 	xhost +local:
+  export NO_AT_BRIDGE=1
 	export XDG_DATA_DIRS=$XDG_DATA_DIRS:$HOME_DIBAB/mate/share 
 	export XDG_CONFIG_DIRS=$HOME_DIBAB/mate/etc/xdg
 	export XDG_MENU_PREFIX="mate-"
@@ -77,7 +78,7 @@ function start_mate
           #[ -e $HOME/.config/autostart/mate-display-properties.desktop ] && rm  $HOME/.config/autostart/mate-display-properties.desktop
         #fi
 
-   	NO_AT_BRIDGE=1 ck-launch-session dbus-launch mate-session 1>>$HOME/.mate-log 2>>$HOME/.mate-err
+   	ck-launch-session dbus-launch mate-session 1>>$HOME/.mate-log 2>>$HOME/.mate-err
 }
 
 function start_pantheon
