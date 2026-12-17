@@ -2973,7 +2973,10 @@ Cflags: -I${includedir}' > lua.pc
  		CFLAGS="-msse3 $CFLAGS" CPPFLAGS="-msse3 $CPPFLAGS" CXXFLAGS="-msse3 $CXXFLAGS" meson ../ --prefix=$PREFIX $LC_CONFIGURE_OPTS || exit 1
 	else
   		meson ../ --prefix=$PREFIX $LC_CONFIGURE_OPTS || exit 1
-        fi
+  fi
+
+  pwd | grep mate-control-center-1.28.2 && sed -i "s@/home/linuxconsole2026/x86_64/lib/libfontconfig.so@/home/linuxconsole2026/x86_64/lib/libfontconfig.so /home/linuxconsole2026/x86_64/lib/libfreetype.so@g" build.ninja
+
   	# PYTHONPATH="" meson ../ --prefix=$PREFIX || exit 1
      	ninja || exit 1
      	# PYTHONPATH="" ninja || exit 1
