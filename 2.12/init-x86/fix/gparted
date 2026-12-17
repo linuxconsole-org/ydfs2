@@ -7,5 +7,6 @@ udevadm trigger --action=add
 
 $HOME_DIBAB/$ARCH/sbin/gpartedbin 
 
-cp /ydfs/modules/x86_64/lib/udev/rules.d/11-dm-lvm.rules /usr/lib/udev/rules.d/11-media-by-label-auto-mount.rules
+/ydfs/start/automount
+#cp /ydfs/modules/x86_64/lib/udev/rules.d/11-dm-lvm.rules /usr/lib/udev/rules.d/11-media-by-label-auto-mount.rules
 udevadm trigger --action=add
