@@ -1,0 +1,13 @@
+diff --git a/src/fcobjs.c b/src/fcobjs.c
+index f55279b..e72b9d0 100644
+--- a/src/fcobjs.c
++++ b/src/fcobjs.c
+@@ -88,7 +88,7 @@ retry:
+     ots = fc_atomic_ptr_get (&other_types);
+     if (obj_ref.count < 1) {
+ 	if (!warn) {
+-	    fprintf (stderr, "Fontconfig warning: using without calling FcInit()\n");
++	    //fprintf (stderr, "Fontconfig warning: using without calling FcInit()\n");
+ 	    warn = FcTrue;
+ 	}
+ 	FcObjectInit();
