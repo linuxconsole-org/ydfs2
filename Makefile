@@ -254,3 +254,6 @@ buildme:
 
 docker:
 	docker build ./${GIT_BRANCH} --file ${GIT_BRANCH}/Dockerfile --tag ydfs-${GIT_BRANCH}
+
+doc:	NEWS.md
+	pandoc --resource-path=. NEWS.md -o doc/news.pdf

@@ -141,4 +141,4 @@ Scripts have been successufuly tested on [Linux Mint] (https://raw.githubusercon
 
 I works ! (Make fast-iso)
 
-![wslbuild](/img/ydfs-2.12-WSL.png)
+![wslbuild](img/ydfs-2.12-WSL.png)
