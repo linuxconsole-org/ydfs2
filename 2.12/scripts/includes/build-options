@@ -9,7 +9,11 @@ echo $ARCHIVE | grep lmms && . $HOME/ydfs/firstenv
 #PREFIX=$DIBAB_PREFIX/$MODULE
 echo $ARCHIVE | grep fstrcmp && install -d $PREFIX/share/doc/fstrcmp
 echo $ARCHIVE | grep flatpak && LC_CONFIGURE_OPTS=" -Dtests=false "
+
+echo $ARCHIVE | grep therock-10.2 && LC_CONFIGURE_OPTS=" -D CMAKE_BUILD_TYPE=None     -D BUILD_SHARED_LIBS=ON -D ROCM_VERSION=10.2.0"
+
 echo $ARCHIVE | grep gitlab.gnome.org/GNOME/glib.git && LC_CONFIGURE_OPTS=" -Dtests=false -Dintrospection=enabled"
+echo $ARCHIVE | grep shaderc && LC_CONFIGURE_OPTS=" -DSHADERC_SKIP_TESTS=ON "
 
 echo $ARCHIVE | grep Vulkan-Tools &&  LC_CONFIGURE_OPTS="  -DCMAKE_SKIP_RPATH=True \
     -DBUILD_WSI_XCB_SUPPORT=On \
@@ -22,7 +26,8 @@ echo $ARCHIVE | grep Vulkan-Tools &&  LC_CONFIGURE_OPTS="  -DCMAKE_SKIP_RPATH=Tr
     -DCMAKE_BUILD_TYPE=Release "
 
 echo $ARCHIVE | grep glmark2 && LC_CONFIGURE_OPTS=" --with-flavors=all-linux "
-echo $ARCHIVE | grep llama.cpp && LC_CONFIGURE_OPTS="  -DCMAKE_BUILD_TYPE=None       -DCMAKE_INSTALL_PREFIX=/usr       -DLLAMA_BUILD_APP=OFF       -DLLAMA_BUILD_EXAMPLES=ON       -DLLAMA_BUILD_SERVER=ON       -DLLAMA_BUILD_TESTS=OFF       -DLLAMA_BUILD_TOOLS=ON       -DLLAMA_BUILD_UI=ON       -DLLAMA_USE_SYSTEM_GGML=ON"
+echo $ARCHIVE | grep cccl && LC_CONFIGURE_OPTS="   -W no-dev     -DCMAKE_BUILD_TYPE=None    -DCMAKE_INSTALL_INCLUDEDIR=include/$pkgname     -DCCCL_ENABLE_EXAMPLES=OFF     -DCCCL_ENABLE_TESTING=OFF     -DTHRUST_ENABLE_EXAMPLES=OFF     -DTHRUST_ENABLE_HEADER_TESTING=OFF     -DTHRUST_ENABLE_TESTING=OFF     -DCUB_ENABLE_EXAMPLES=OFF     -DCUB_ENABLE_HEADER_TESTING=OFF     -DCUB_ENABLE_TESTING=OFF     -DLIBCUDACXX_ENABLE_LIBCUDACXX_TESTS=OFF     # controls only enable_language(CUDA) in CMake, but we don't build anything     -DLIBCUDACXX_ENABLE_CUDA=OFF "
+echo $ARCHIVE | grep llama.cpp && LC_CONFIGURE_OPTS="  -DCMAKE_BUILD_TYPE=None  -DLLAMA_BUILD_APP=OFF       -DLLAMA_BUILD_EXAMPLES=OFF       -DLLAMA_BUILD_SERVER=ON       -DLLAMA_BUILD_TESTS=OFF       -DLLAMA_BUILD_TOOLS=ON       -DLLAMA_BUILD_UI=ON       -DLLAMA_USE_SYSTEM_GGML=ON"
 echo $ARCHIVE | grep qemu && LC_CONFIGURE_OPTS=" --target-list=x86_64-softmmu,i386-softmmu --enable-gtk \
   --enable-system \
   --enable-kvm \
@@ -31,6 +36,9 @@ echo $ARCHIVE | grep qemu && LC_CONFIGURE_OPTS=" --target-list=x86_64-softmmu,i3
   --enable-sdl \
   --enable-malloc=jemalloc \
   --enable-nettle --enable-vnc --enable-vnc-jpeg --enable-slirp --disable-pipewire --disable-jack"
+
+# echo $ARCHIVE | grep ggml &&  LC_CONFIGURE_OPTS="     -DCMAKE_BUILD_TYPE=Release  -DGGML_BACKEND_DL=ON  -DGGML_CPU_ALL_VARIANTS=ON   -DGGML_CUDA=ON  -DGGML_VULKAN=ON"
+echo $ARCHIVE | grep ggml &&  LC_CONFIGURE_OPTS="   -DCMAKE_BUILD_TYPE=Release  -DGGML_BACKEND_DL=ON -DGGML_BLAS=ON -DGGML_CUDA=ON -DGGML_HIP=OFF -DGGML_VULKAN=ON"
 
 echo $ARCHIVE | grep gnupg &&  LC_CONFIGURE_OPTS="  --disable-doc --prefix=/home/linuxconsole2026/x86_64/ --enable-g13 --enable-large-secmem --enable-maintainer-mode"
 echo $ARCHIVE | grep linuxmint/cjs &&  LC_CONFIGURE_OPTS="  -Dbuildtype=plain -Dinstalled_tests=false "
@@ -650,7 +658,7 @@ echo $ARCHIVE | grep openssh-8 && LC_CONFIGURE_OPTS="--without-openssl-header-ch
               --disable-update-check \
               --enable-notify \
               --enable-libplacebo  --enable-vlc " && export LUA_LIBS="$(pkg-config --libs lua)"
-	echo $ARCHIVE | grep cmake && LC_CONFIGURE_OPTS="--system-curl"
+#	echo $ARCHIVE | grep cmake && LC_CONFIGURE_OPTS="--system-curl"
 	 echo $ARCHIVE | grep libplacebo && LC_CONFIGURE_OPTS="-Dvulkan-registry=$HOME/$ARCH/share/vulkan/registry/vk.xml"
 	echo $ARCHIVE | grep extra-cmake-modules &&  LC_CONFIGURE_OPTS="-DBUILD_HTML_DOCS=OFF -DBUILD_MAN_DOCS=OFF \
     -DBUILD_QTHELP_DOCS=OFF \

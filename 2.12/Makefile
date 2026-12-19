@@ -218,7 +218,7 @@ clean-opkg:
 clean:
 	bash scripts/make_clean
 uninstall:
-	bash scripts/uninstall-package fontconfig-2.18.4
+	bash scripts/uninstall-package ggml
 
 ifeq ($(ARCH),x86)
 	rm ${ISOPATH}
@@ -334,6 +334,12 @@ ${LCMBUILD}/vst-${ARCH}.squashfs : packages/list-vst
 	bash scripts/make_packages vst
 	bash scripts/strip_module vst
 	bash scripts/make_module vst
+
+ai: ${LCMBUILD}/ai-${ARCH}.squashfs
+${LCMBUILD}/ai-${ARCH}.squashfs : packages/list-ai
+	bash scripts/make_packages ai
+	bash scripts/strip_module ai
+	bash scripts/make_module ai
 
 mate: ${LCMBUILD}/mate-${ARCH}.squashfs
 ${LCMBUILD}/mate-${ARCH}.squashfs : packages/list-mate

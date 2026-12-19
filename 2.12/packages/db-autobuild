@@ -142,7 +142,40 @@ else
     touch buildok-$ARCH
   fi
 
+  [ -e projects/rocm-core ] && echo projects/rocm-core && cd projects/rocm-core/
+
   [ -e src/libwebp.pc.in ] && rm CMakeLists.txt
+
+  if [ -e go.env ] && [ $(basename $PWD) = "go" ]
+  then
+    install -d $MYPREFIX/bin
+    install -d $MYPREFIX/lib
+    cp -fR bin/* $MYPREFIX/bin || exit 1
+    cp -fR lib/* $MYPREFIX/lib || exit 2
+    touch buildok-$ARCH
+    exit 0
+  fi
+
+  if [ $(basename $PWD) = "ollama" ]
+  then
+    export GOROOT=$MYPREFIX
+    export GOPROXY=https://proxy.golang.org,direct
+      export CGO_CPPFLAGS="${CPPFLAGS}"
+  export CGO_CFLAGS="${CFLAGS}"
+  export CGO_CXXFLAGS="${CXXFLAGS}"
+  export CGO_LDFLAGS="${LDFLAGS}"
+  export GOPATH="${PWD}"
+  export GOFLAGS="-buildmode=pie -mod=readonly -modcacherw '-ldflags=-linkmode=external -compressdwarf=false -X=github.com/ollama/ollama/version.Version=$pkgver -X=github.com/ollama/ollama/server.mode=release'"
+
+    cmake -B build
+    -W no-dev
+    -D CMAKE_BUILD_TYPE=Release
+    -D OLLAMA_LLAMA_BACKENDS="cuda_v13;rocm_v7_2;vulkan"
+    -D AMDGPU_TARGETS="gfx908:xnack-;gfx90a:xnack+;gfx90a:xnack-;gfx942;gfx950;gfx1030;gfx1100;gfx1101;gfx1102;gfx1150;gfx1151;gfx1200;gfx1201"
+    -D CMAKE_CUDA_ARCHITECTURES="75;80;86;87;88;89;90;100;103;110;120;121;121-virtual"
+
+    bash
+  fi
 
   [ -e usr/bin/fastfetch ] && cp usr/bin/fastfetch $PREFIX/bin && touch buildok-$ARCH && exit 0
 

@@ -120,6 +120,9 @@ chromium:
 nvidia:
 	$(CMD) nvidia-docker
 
+ai:
+	$(CMD) ai-docker
+
 mate:
 	$(CMD) mate-docker
 

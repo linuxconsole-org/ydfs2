@@ -35,5 +35,11 @@ popd
 
 echo "Done"
 
+cp -fR /home/linuxconsole2026/ydfs/packages-x86_64/cuda-cuda_13.5.1_linux$PREFIX/* $PREFIX/
+
+ls $PREFIX/targets/x86_64-linux/lib | while read lib ; do ln -s $PREFIX/targets/x86_64-linux/lib/$lib $PREFIX/lib; done
+ls $PREFIX/targets/x86_64-linux/lib/cmake | while read lib ; do ln -s $PREFIX/targets/x86_64-linux/lib/cmake/$lib $PREFIX/lib/cmake; done
+ls $PREFIX/targets/x86_64-linux/include | while read include; do ln -s $PREFIX/targets/x86_64-linux/include/$include $PREFIX/include; done
+
 cd $HOME/ydfs/packages-x86_64/cuda-$pkgver
 $HOME_DIBAB/scripts/make_opkg
