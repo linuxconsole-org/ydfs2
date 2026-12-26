@@ -104,6 +104,44 @@ else
     exit 1
   fi
 
+  if [ -e deployments/systemd/90-nvidia-container-toolkit.preset ]
+  then
+    echo "nvidia-container-toolkit" && sleep 5
+    [ ! -e  /home/linuxconsole2026/go/bin/go ] && wget https://go.dev/dl/go1.27.5.linux-amd64.tar.gz && tar xzvf go1.27.5.linux-amd64.tar.gz && mv go /home/linuxconsole2026
+    ls -l /home/linuxconsole2026/go/bin/go || exit 1
+    export PATH=/home/linuxconsole2026/go/bin:$PATH
+    go build -v -buildmode=pie     -mod=vendor     -modcacherw     -ldflags "-compressdwarf=false -linkmode external -extldflags \"$LDFLAGS -Wl,-z,lazy\" -X github.com/NVIDIA/$pkgname/internal/info.version=1.20.3"  -o build ./... || exit 2
+
+    # install binaries
+    install -vDm 755 build/nvidia-{ctk,container-runtime{,.cdi,.legacy,-hook},cdi-hook} -t "$pkgdir/bin/"
+    ln -s nvidia-container-runtime-hook "$pkgdir/bin/nvidia-container-toolkit"
+
+    # install systemd units, conf snippet, env file, and udev rule
+    install -vDm 644 deployments/systemd/nvidia-cdi-refresh.{path,service} -t "$pkgdir"/lib/systemd/system/
+    install -vDm 644 deployments/systemd/10-container-engines.conf -t "$pkgdir"/lib/systemd/system/nvidia-cdi-refresh.service.d/
+    install -vDm 644 deployments/systemd/nvidia-cdi-refresh.env -t "$pkgdir"/etc/nvidia-container-toolkit/
+    install -vDm 644 deployments/udev/99-nvidia-cdi-refresh.rules -t "$pkgdir"/lib/udev/rules.d/
+
+    # enable path and service units (substitute for upstream preset)
+    install -vdm 755 "$pkgdir"/lib/systemd/system/multi-user.target.wants/
+    ln -s ../nvidia-cdi-refresh.path "$pkgdir"/lib/systemd/system/multi-user.target.wants/nvidia-cdi-refresh.path
+    ln -s ../nvidia-cdi-refresh.service "$pkgdir"/lib/systemd/system/multi-user.target.wants/nvidia-cdi-refresh.service
+
+    # refresh the CDI spec when the decoupled EGL platform libraries are upgraded
+    # (the upstream path unit matches only kernel modules via /lib/modules/%v/modules.dep
+    # which triggers refresh for the driver-bound split packages: nvidia-utils, opencl-nvidia, kernel modules)
+    install -vDm 644 ../nvidia-cdi-refresh.hook -t "$pkgdir"/share/libalpm/hooks/
+
+    # install the license
+    install -vDm 644 LICENSE THIRD_PARTY_NOTICES.md -t "$pkgdir/share/licenses/$pkgname/"
+
+    # generate the default config
+    "$pkgdir"/bin/nvidia-ctk --quiet config --config-file="$pkgdir"/etc/nvidia-container-runtime/config.toml --in-place
+    touch buildok-$ARCH
+    exit 0
+
+  fi
+
   echo "Look for $SRC_PATH/patches/$MYDIR.diff"
   if [ "$NOPATCH" = "" ] && [ -e $SRC_PATH/patches/"$MYDIR".diff ] && [ ! -e ydfs-patched ]
   then

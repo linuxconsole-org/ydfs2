@@ -1,0 +1,13 @@
+nvidia-container-toolkit-1.20.2.tar.gz::https://github.com/NVIDIA/nvidia-container-toolkit/archive/v1.20.2.tar.gz
+cccl-3.5.0.tar.gz::https://github.com/NVIDIA/cccl/archive/refs/tags/v3.5.0.tar.gz
+https://cmake.org/files/v3.27/cmake-3.27.0.tar.gz
+https://developer.download.nvidia.com/compute/cuda/13.5.1/local_installers/cuda_13.5.1_linux.run
+git://github.com/NVIDIA/nccl.git#tag=v2.32.7-1
+#https://go.dev/dl/go1.27.5.linux-amd64.tar.gz
+#git://github.com/ollama/ollama#tag=v0.40.23
+git://github.com/OpenMathLib/OpenBLAS.git#tag=v0.3.34
+rocm-10.2.tar.gz::https://github.com/ROCm/rocm-systems/archive/refs/tags/therock-10.2.tar.gz
+#hip-runtime-clr-10.2.tar.gz::https://github.com/ROCm/rocm-systems/releases/download/therock-10.2/clr.tar.gz
+https://github.com/google/shaderc/archive/v2026.5/shaderc-2026.5.tar.gz
+git://github.com/ggml-org/ggml.git#tag=v1.2.0
+git://github.com/ggml-org/llama.cpp.git
