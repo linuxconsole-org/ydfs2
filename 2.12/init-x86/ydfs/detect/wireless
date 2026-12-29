@@ -1,5 +1,6 @@
 # [ -e /media/ydfs/wireless.cfg ] && WIRELESSCFG=/media/ydfs/wireless.cfg 
 
+echo "Begin wireless detection"
 # MultiOS USB
 [ -e /disk/ydfs/wireless.cfg ] && WIRELESSCFG=/disk/ydfs/wireless.cfg 
 # Rufus
@@ -31,3 +32,5 @@ then
   [ -e /tmp/break-detect-wireless ] && break
   done
 fi
+
+echo "End wireless detection"
