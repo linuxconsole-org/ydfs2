@@ -258,6 +258,5 @@ buildme:
 docker:
 	docker build ./${GIT_BRANCH} --file ${GIT_BRANCH}/Dockerfile --tag ydfs-${GIT_BRANCH}
 
-doc:	doc/flatpak.md doc/linuxconsole2026.md
-	pandoc doc/flatpak.md -o doc/flatpak.pdf
-	pandoc doc/linuxconsole2026.md -o doc/linuxconsole2026.pdf
+docserve: $(wildcard docs/docs/*.md)
+	cd docs && mkdocs serve

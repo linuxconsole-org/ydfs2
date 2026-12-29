@@ -1,0 +1,7 @@
+site_name: LinuxConsole 2026 Documentation
+nav:
+  - Home: index.md
+  - What's new:
+      - LinuxConsole 2026: linuxconsole2026.md
+      - Flatpak: flatpak.md
+theme: readthedocs
