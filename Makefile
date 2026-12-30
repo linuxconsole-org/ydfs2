@@ -259,4 +259,4 @@ docker:
 	docker build ./${GIT_BRANCH} --file ${GIT_BRANCH}/Dockerfile --tag ydfs-${GIT_BRANCH}
 
 docserve: $(wildcard docs/docs/*.md)
-	cd docs && mkdocs serve
+	cd docs/linuxconsole-2026 && mkdocs serve
