@@ -8,7 +8,15 @@
 
 > ![add-print](img/add-printer.png)
 
-* Remote and local printer are supported
+* Remote and local printers are supported
+
+## Add a user
+
+* Root is the default user
+
+* To add new one (this is recommended), goes on "Add user" menu
+
+> ![add-user](img/add-user.png)
 
 ## NEWS
 
