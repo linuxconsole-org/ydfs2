@@ -10,8 +10,8 @@
 - Opkg Gui (gtk)
 - Nividia driver (620.73.04)
 - Chromium module
-- New Apt wrapper 
-- Now it is to install on hard disk (UEFI /Legacy)
+- New Apt wrapper script
+- A script can install it on an empty hard disk (UEFI /Legacy)
 
 ### Compatible with MultiOS-USB
 
