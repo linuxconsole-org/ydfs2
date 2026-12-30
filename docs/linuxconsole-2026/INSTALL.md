@@ -12,6 +12,11 @@
 
 ## Install new software
 
+
+### From OPKG
+
+> ![install-opkg](img/install-opkg.png)
+
 ### apt-get wrapper
 
 > apt-get install exfatprogs
