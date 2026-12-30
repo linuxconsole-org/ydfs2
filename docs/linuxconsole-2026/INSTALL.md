@@ -2,12 +2,13 @@
 
 ## Install on hard disk
 
-> You will need an empty hard disk
+### You will need an empty hard disk
 
 * Your can delete partions with Gparted
 
-> Just click on 
-![install-hd](img/install-hd.png)
+### Click on "Install on disk" from the desktop
+
+> ![install-hd](img/install-hd.png)
 
 ## Install new software
 
