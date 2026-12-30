@@ -19,10 +19,11 @@
 
 ### apt-get wrapper
 
-> apt-get install exfatprogs
+``` 
+apt-get install exfatprogs 
+bash
+fsck.exfat --help
+```
 
-> bash
-
-> fsck.exfat --help
 
 > ![apt-get-wrapper](img/apt-get-wrapper.png)
