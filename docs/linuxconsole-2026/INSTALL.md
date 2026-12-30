@@ -6,6 +6,9 @@
 
 * Your can delete partions with Gparted
 
+> Just click on 
+![install-hd](img/install-hd.png)
+
 ## Install new software
 
 ### apt-get wrapper
