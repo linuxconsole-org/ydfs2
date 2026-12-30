@@ -28,7 +28,7 @@ Using a [Ventoy release](https://github.com/ventoy/Ventoy/issues/3745) greater t
 
 ### Packages in the core module
 
-- [ more than 1000 pacckages ](https://github.com/linuxconsole-org/ydfs2/blob/2.12/2.12/packages/list-x86)
+- [ more than 1000 packages ](https://github.com/linuxconsole-org/ydfs2/blob/2.12/2.12/packages/list-x86)
 - [ Flatpak is now available ](https://github.com/linuxconsole-org/ydfs2/blob/2.12/2.12/packages/list-updates)
 
 ### Mate Desktop 1.29.0
