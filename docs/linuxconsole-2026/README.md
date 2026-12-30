@@ -8,6 +8,8 @@
 
 > ![add-print](img/add-printer.png)
 
+* Remote and local printer are supported
+
 ## NEWS
 
 - [Flatpak](flatpak.md) is now available 
