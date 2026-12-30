@@ -133,7 +133,7 @@ To improve hardware compatibility
 ### Pivot-root / Flatpak
 
 On early booting, pivot root is enabled on tmpfs. This makes possible using Flatpak. 
-Fixed seven years after issue was open on [flatpak](https://github.com/flatpak/flatpak/issues/1164) !
+Fixed near ten years after issue was open on [flatpak](https://github.com/flatpak/flatpak/issues/1164) !
 
 It is also possible to enable a loopback file on the USB Key to store Flatpak data, since 4Gb on RAM will not be enough to use flatpak on liveUSB.
 
