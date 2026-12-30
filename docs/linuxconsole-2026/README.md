@@ -128,6 +128,12 @@ By putting scripts into an "fixusb" folder, inside an USB key, you can change th
 
 By writing a /ydfs/wireless.cfg file on the USB key, Wireless network will be up at statup.
 
+> File format :
+
+```
+:THE_SSID:THE_PASS
+```
+
 ### Installation scripts for dual boot
 
 Scripts have been successufully tested on [Linux Mint](https://raw.githubusercontent.com/linuxconsole-org/ydfs2/refs/heads/2.12/addons/install-with-grub.sh) and [Catchy OS](https://github.com/linuxconsole-org/ydfs2/blob/2.12/addons/install-with-limine.sh)
