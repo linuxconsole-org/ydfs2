@@ -21,6 +21,8 @@
 
 > apt-get install exfatprogs
 
+> bash
+
 > fsck.exfat --help
 
 > ![apt-get-wrapper](img/apt-get-wrapper.png)
