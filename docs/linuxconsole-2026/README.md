@@ -132,7 +132,10 @@ To improve hardware compatibility
 
 ### Pivot-root / Flatpak
 
-On early booting, pivot root is enabled on tmpfs. This makes possible using Flatpak. It is possible to enable a loopback file on the USB Key to store Flatpak data
+On early booting, pivot root is enabled on tmpfs. This makes possible using Flatpak. 
+Fixed seven years after issue was open on [flatpak](https://github.com/flatpak/flatpak/issues/1164) !
+
+It is also possible to enable a loopback file on the USB Key to store Flatpak data, since 4Gb on RAM will not be enough to use flatpak on liveUSB.
 
 ### FixUSB option
 
@@ -140,7 +143,7 @@ By putting scripts into an "fixusb" folder, inside an USB key, you can change th
 
 ### Auto connect wireless
 
-By writing a /ydfs/wireless.cfg file on the USB key, Wireless network will be up at statup.
+By writing a /ydfs/wireless.cfg file on the USB key, Wireless network will be up at startup.
 
 > File format :
 
