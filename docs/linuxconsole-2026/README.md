@@ -28,7 +28,7 @@ Using a [Ventoy release](https://github.com/ventoy/Ventoy/issues/3745) greater t
 
 ### Packages in the core module
 
-- [ more than 1000 pacakages ](https://github.com/linuxconsole-org/ydfs2/blob/2.12/2.12/packages/list-x86)
+- [ more than 1000 pacckages ](https://github.com/linuxconsole-org/ydfs2/blob/2.12/2.12/packages/list-x86)
 - [ Flatpak is now available ](https://github.com/linuxconsole-org/ydfs2/blob/2.12/2.12/packages/list-updates)
 
 ### Mate Desktop 1.29.0
@@ -109,7 +109,7 @@ Using a [Ventoy release](https://github.com/ventoy/Ventoy/issues/3745) greater t
 
 ### Kernel config based on Arch linux
 
-To improve hardware compatilibity
+To improve hardware compatibility
 
 ### Kernel module on initramfs
 
@@ -122,7 +122,7 @@ On early booting, pivot root is enabled on tmpfs. This makes possible using Flat
 
 ### FixUSB option
 
-By putting scripts into an "fixusb" folder, inside an USB key, you can change the behavor. Some scripts are available on [https://github.com/linuxconsole-org/fixusb](https://github.com/linuxconsole-org/fixusb)
+By putting scripts into an "fixusb" folder, inside an USB key, you can change the behavior. Some scripts are available on [https://github.com/linuxconsole-org/fixusb](https://github.com/linuxconsole-org/fixusb)
 
 ### Auto connect wireless
 
@@ -130,4 +130,4 @@ By writing a /ydfs/wireless.cfg file on the USB key, Wireless network will be up
 
 ### Installation scripts for dual boot
 
-Scripts have been successufuly tested on [Linux Mint](https://raw.githubusercontent.com/linuxconsole-org/ydfs2/refs/heads/2.12/addons/install-with-grub.sh) and [Catchy OS](https://github.com/linuxconsole-org/ydfs2/blob/2.12/addons/install-with-limine.sh)
+Scripts have been successufully tested on [Linux Mint](https://raw.githubusercontent.com/linuxconsole-org/ydfs2/refs/heads/2.12/addons/install-with-grub.sh) and [Catchy OS](https://github.com/linuxconsole-org/ydfs2/blob/2.12/addons/install-with-limine.sh)
