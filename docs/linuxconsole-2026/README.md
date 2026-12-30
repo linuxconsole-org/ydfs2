@@ -4,6 +4,10 @@
 
 [INSTALL.md](INSTALL.md)
 
+## Add a printer
+
+> ![add-print](img/add-printer.png)
+
 ## NEWS
 
 - [Flatpak](flatpak.md) is now available 
