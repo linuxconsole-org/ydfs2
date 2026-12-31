@@ -199,23 +199,24 @@ else
 
   if [ $(basename $PWD) = "ollama" ]
   then
-    export GOROOT=$MYPREFIX
+    [ ! -e  /home/linuxconsole2026/go/bin/go ] && wget https://go.dev/dl/go1.27.5.linux-amd64.tar.gz && tar xzvf go1.27.5.linux-amd64.tar.gz && mv go /home/linuxconsole2026 && rm go1.27.5.linux-amd64.tar.gz
+    export PATH=/home/linuxconsole2026/go/bin:$PATH
     export GOPROXY=https://proxy.golang.org,direct
-      export CGO_CPPFLAGS="${CPPFLAGS}"
-  export CGO_CFLAGS="${CFLAGS}"
-  export CGO_CXXFLAGS="${CXXFLAGS}"
-  export CGO_LDFLAGS="${LDFLAGS}"
-  export GOPATH="${PWD}"
-  export GOFLAGS="-buildmode=pie -mod=readonly -modcacherw '-ldflags=-linkmode=external -compressdwarf=false -X=github.com/ollama/ollama/version.Version=$pkgver -X=github.com/ollama/ollama/server.mode=release'"
+    export CGO_CPPFLAGS="${CPPFLAGS}"
+    export CGO_CFLAGS="${CFLAGS}"
+    export CGO_CXXFLAGS="${CXXFLAGS}"
+    export CGO_LDFLAGS="${LDFLAGS}"
+    export GOFLAGS="-buildmode=pie -mod=readonly -modcacherw '-ldflags=-linkmode=external -compressdwarf=false -X=github.com/ollama/ollama/version.Version=$pkgver -X=github.com/ollama/ollama/server.mode=release'"
+    cmake -B build \
+    -W no-dev \
+    -D CMAKE_BUILD_TYPE=Release \
+    -D OLLAMA_LLAMA_BACKENDS="cuda_v13;rocm_v7_2;vulkan" \
+    -D AMDGPU_TARGETS="gfx908:xnack-;gfx90a:xnack+;gfx90a:xnack-;gfx942;gfx950;gfx1030;gfx1100;gfx1101;gfx1102;gfx1150;gfx1151;gfx1200;gfx1201" \
+    -D CMAKE_CUDA_ARCHITECTURES="75;80;86;87;88;89;90;100;103;110;120;121;121-virtual" || exit 2
 
-    cmake -B build
-    -W no-dev
-    -D CMAKE_BUILD_TYPE=Release
-    -D OLLAMA_LLAMA_BACKENDS="cuda_v13;rocm_v7_2;vulkan"
-    -D AMDGPU_TARGETS="gfx908:xnack-;gfx90a:xnack+;gfx90a:xnack-;gfx942;gfx950;gfx1030;gfx1100;gfx1101;gfx1102;gfx1150;gfx1151;gfx1200;gfx1201"
-    -D CMAKE_CUDA_ARCHITECTURES="75;80;86;87;88;89;90;100;103;110;120;121;121-virtual"
+     cmake --build build || exit 3
+     go build . || exit 4
 
-    bash
   fi
 
   [ -e usr/bin/fastfetch ] && cp usr/bin/fastfetch $PREFIX/bin && touch buildok-$ARCH && exit 0

@@ -39,6 +39,7 @@ ls $PREFIX/targets/x86_64-linux/lib | while read lib ; do ln -s $PREFIX/targets/
 ls $PREFIX/targets/x86_64-linux/lib/cmake | while read lib ; do ln -s $PREFIX/targets/x86_64-linux/lib/cmake/$lib $PREFIX/lib/cmake; done
 ls $PREFIX/targets/x86_64-linux/include | while read include; do ln -s $PREFIX/targets/x86_64-linux/include/$include $PREFIX/include; done
 
+install -d $pkgdir
 
 touch buildok-$ARCH
 exit 0 
