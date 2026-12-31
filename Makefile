@@ -77,7 +77,8 @@ prepare:
 	chmod 777 ${HOME}/${GIT_BRANCH}/tools
 	chmod 777 ${HOME}/iso
 
-#	$(CMD) buildenv-docker
+fast-buildenv: prepare
+	$(CMD) fast-buildenv-docker
 
 sh:
 	$(CMD) sh-docker
