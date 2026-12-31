@@ -110,6 +110,9 @@ else
     [ ! -e  /home/linuxconsole2026/go/bin/go ] && wget https://go.dev/dl/go1.27.5.linux-amd64.tar.gz && tar xzvf go1.27.5.linux-amd64.tar.gz && mv go /home/linuxconsole2026
     ls -l /home/linuxconsole2026/go/bin/go || exit 1
     export PATH=/home/linuxconsole2026/go/bin:$PATH
+
+    install -d build
+
     go build -v -buildmode=pie     -mod=vendor     -modcacherw     -ldflags "-compressdwarf=false -linkmode external -extldflags \"$LDFLAGS -Wl,-z,lazy\" -X github.com/NVIDIA/$pkgname/internal/info.version=1.20.3"  -o build ./... || exit 2
 
     # install binaries

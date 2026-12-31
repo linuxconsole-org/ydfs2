@@ -73,6 +73,7 @@ prepare:
 	chmod 777 ${HOME}/${GIT_BRANCH}/nvidia
 	chmod 777 ${HOME}/${GIT_BRANCH}/music
 	chmod 777 ${HOME}/${GIT_BRANCH}/games
+	chmod 777 ${HOME}/${GIT_BRANCH}/ai
 	chmod 777 ${HOME}/${GIT_BRANCH}/tools
 	chmod 777 ${HOME}/iso
 
