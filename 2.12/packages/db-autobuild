@@ -172,6 +172,8 @@ else
     make "${_common_make_flags[@]}" DESTDIR="$MYPREFIX" install || exit 2
     echo "Make done" && sleep 2
 
+    ln -s $MYPREFIX/lib/libnvidia-container-go.so.v2 $MYPREFIX/lib/libnvidia-container-go.so.1
+
   fi
 
   if [ -e deployments/systemd/90-nvidia-container-toolkit.preset ]
