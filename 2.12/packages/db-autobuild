@@ -158,6 +158,8 @@ else
     ln -sf $MYPREFIX/include/tirpc/netconfig.h $MYPREFIX/include
     ln -sf $MYPREFIX/include/tirpc/rpcsvc/ $MYPREFIX/include
 
+    sed -i "s@/usr/local@$PREFIX@g" Makefile
+
     make "${_common_make_flags[@]}" CGO_CFLAGS="$CFLAGS" CGO_LDFLAGS="$LDFLAGS" GO_LDFLAGS="-compressdwarf=false -linkmode=external" 
 
     sed -i "s@#define NVC_MAJOR   v2@#define NVC_MAJOR   2@" src/nvc.h
