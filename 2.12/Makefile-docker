@@ -56,6 +56,9 @@ clear-initramfs-docker:
 initramfs-docker: busybox-docker
 	${COMPOSE} ${DOCKER_OPTIONS} -c '${BUILD_COMMAND} ${OPTION_BUILD} make initramfs'
 
+fast-linux-docker:
+	${COMPOSE} ${DOCKER_OPTIONS_FAST} -c '${BUILD_COMMAND} ${OPTION_BUILD} make linux'
+
 linux-docker:
 	${COMPOSE} ${DOCKER_OPTIONS} -c '${BUILD_COMMAND} ${OPTION_BUILD} make linux'
 

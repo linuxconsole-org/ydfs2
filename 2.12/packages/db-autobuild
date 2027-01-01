@@ -26,6 +26,10 @@ echo $MYPWD | grep gst-plugins-base && SHORTNAME=gst-plugins-base
 [ "$FORCEBUILD" != "OK" ] && [ -e buildok-$ARCH ] && echo -n "built OK ($PWD)" && exit 0
 MYBUILDSCRIPT=""
 
+function ydfs-install-go () {
+    [ ! -e  $HOME/opkg/bin/go ] && wget https://go.dev/dl/go1.27.5.linux-amd64.tar.gz && tar xzvf go1.27.5.linux-amd64.tar.gz && install -d $HOME/opkg/bin && cp -a go/* $HOME/opkg && rm -fR go
+}
+
 function ydfs-install-package () {
     #met à jour les dates d'accès et de modification
     touch $HOME/.ydfs-error
@@ -104,12 +108,76 @@ else
     exit 1
   fi
 
+  echo "Look for $SRC_PATH/patches/$MYDIR.diff"
+  if [ "$NOPATCH" = "" ] && [ -e $SRC_PATH/patches/"$MYDIR".diff ] && [ ! -e ydfs-patched ]
+  then
+    patch  -l -f -p1 < $SRC_PATH/patches/"$MYDIR".diff && touch ydfs-patched
+    [ ! -e ydfs-patched ] && patch -f -p0 < $SRC_PATH/patches/"$MYDIR".diff && touch ydfs-patched
+    [ ! -e ydfs-patched ] && echo "wrong patch ?"
+  fi
+  if [ "$NOPATCH" = "" ] && [ -d $SRC_PATH/patches/"$MYDIR" ] 
+  then
+    echo "Patches from $SRC_PATH/patches/$MYDIR" && sleep 1
+	for PATCH in `ls $SRC_PATH/patches/$MYDIR`
+	do
+    		patch -f -p0 < $SRC_PATH/patches/"$MYDIR"/$PATCH || patch -f -p1 < $SRC_PATH/patches/"$MYDIR"/$PATCH || sleep 3
+	done
+  fi
+  if [ "$NOPATCH" = "" ] && [ -d $SRC_PATH/patches/$ARCH/"$MYDIR" ]
+  then
+    echo "Patches from $SRC_PATH/patches/$ARCH/$MYDIR" && sleep 1
+	for PATCH in `ls $SRC_PATH/patches/$ARCH/$MYDIR/`
+	do
+    		patch -f -p0 < $SRC_PATH/patches/$ARCH/"$MYDIR"/$PATCH || patch -f -p1 < $SRC_PATH/patches/$ARCH/"$MYDIR"/$PATCH || sleep 3
+	done
+  fi
+
+  # NEW CODE HERE
+  
+  if [ -e src/libnvidia-container.ver ]
+  then
+    echo "libnvidia-container" && sleep 5
+    ydfs-install-go
+    PATH=$HOME/opkg/bin:$PATH
+    go version
+    which go || exit 1
+    export PATH=$HOME/go/bin:$PATH
+    export GOPATH="$PWD"   
+    export GOFLAGS="-mod=vendor"  
+
+    _nvmodver=550.54.14
+    pkgname=libnvidia-container
+    [ ! -e $pkgname-nvidia-modprobe-$_nvmodver.tar.gz ] && wget https://github.com/NVIDIA/nvidia-modprobe/archive/$_nvmodver.tar.gz -O $pkgname-nvidia-modprobe-$_nvmodver.tar.gz
+    tar xzvf $pkgname-nvidia-modprobe-$_nvmodver.tar.gz
+    mkdir -p deps/src/nvidia-modprobe-$_nvmodver   
+    cp -r nvidia-modprobe-$_nvmodver/modprobe-utils/ deps/src/nvidia-modprobe-$_nvmodver/
+    touch "deps/src/nvidia-modprobe-${_nvmodver}/.download_stamp"
+    patch -d "deps/src/nvidia-modprobe-${_nvmodver}" -p1 < mk/nvidia-modprobe.patch
+
+    ln -sf $MYPREFIX/include/tirpc/rpc $MYPREFIX/include
+    ln -sf $MYPREFIX/include/tirpc/netconfig.h $MYPREFIX/include
+    ln -sf $MYPREFIX/include/tirpc/rpcsvc/ $MYPREFIX/include
+
+    make "${_common_make_flags[@]}" CGO_CFLAGS="$CFLAGS" CGO_LDFLAGS="$LDFLAGS" GO_LDFLAGS="-compressdwarf=false -linkmode=external" 
+
+    sed -i "s@#define NVC_MAJOR   v2@#define NVC_MAJOR   2@" src/nvc.h
+    grep NVC_MAJOR src/nvc.h | grep v2 && exit 3
+
+    patch -p1 < $HOME_DIBAB/packages/patches/libnvidia-container-disable-ldcache.diff || exit 2
+
+    make "${_common_make_flags[@]}" CGO_CFLAGS="$CFLAGS" CGO_LDFLAGS="$LDFLAGS" GO_LDFLAGS="-compressdwarf=false -linkmode=external" || exit 1
+    make "${_common_make_flags[@]}" DESTDIR="$pkgdir" install || exit 2
+    make "${_common_make_flags[@]}" DESTDIR="$MYPREFIX" install || exit 2
+    echo "Make done" && sleep 2
+
+  fi
+
   if [ -e deployments/systemd/90-nvidia-container-toolkit.preset ]
   then
     echo "nvidia-container-toolkit" && sleep 5
-    [ ! -e  /home/linuxconsole2026/go/bin/go ] && wget https://go.dev/dl/go1.27.5.linux-amd64.tar.gz && tar xzvf go1.27.5.linux-amd64.tar.gz && mv go /home/linuxconsole2026
-    ls -l /home/linuxconsole2026/go/bin/go || exit 1
-    export PATH=/home/linuxconsole2026/go/bin:$PATH
+    ydfs-install-go
+    which go || exit 1
+    export PATH=$HOME/go/bin:$PATH
 
     install -d build
 
@@ -141,33 +209,10 @@ else
     # generate the default config
     "$pkgdir"/bin/nvidia-ctk --quiet config --config-file="$pkgdir"/etc/nvidia-container-runtime/config.toml --in-place
     touch buildok-$ARCH
-    exit 0
+#    exit 0
 
   fi
 
-  echo "Look for $SRC_PATH/patches/$MYDIR.diff"
-  if [ "$NOPATCH" = "" ] && [ -e $SRC_PATH/patches/"$MYDIR".diff ] && [ ! -e ydfs-patched ]
-  then
-    patch  -l -f -p1 < $SRC_PATH/patches/"$MYDIR".diff && touch ydfs-patched
-    [ ! -e ydfs-patched ] && patch -f -p0 < $SRC_PATH/patches/"$MYDIR".diff && touch ydfs-patched
-    [ ! -e ydfs-patched ] && echo "wrong patch ?"
-  fi
-  if [ "$NOPATCH" = "" ] && [ -d $SRC_PATH/patches/"$MYDIR" ] 
-  then
-    echo "Patches from $SRC_PATH/patches/$MYDIR" && sleep 1
-	for PATCH in `ls $SRC_PATH/patches/$MYDIR`
-	do
-    		patch -f -p0 < $SRC_PATH/patches/"$MYDIR"/$PATCH || patch -f -p1 < $SRC_PATH/patches/"$MYDIR"/$PATCH || sleep 3
-	done
-  fi
-  if [ "$NOPATCH" = "" ] && [ -d $SRC_PATH/patches/$ARCH/"$MYDIR" ]
-  then
-    echo "Patches from $SRC_PATH/patches/$ARCH/$MYDIR" && sleep 1
-	for PATCH in `ls $SRC_PATH/patches/$ARCH/$MYDIR/`
-	do
-    		patch -f -p0 < $SRC_PATH/patches/$ARCH/"$MYDIR"/$PATCH || patch -f -p1 < $SRC_PATH/patches/$ARCH/"$MYDIR"/$PATCH || sleep 3
-	done
-  fi
 
   if [ -e chrome-wrapper ]
   then
@@ -199,8 +244,9 @@ else
 
   if [ $(basename $PWD) = "ollama" ]
   then
-    [ ! -e  /home/linuxconsole2026/go/bin/go ] && wget https://go.dev/dl/go1.27.5.linux-amd64.tar.gz && tar xzvf go1.27.5.linux-amd64.tar.gz && mv go /home/linuxconsole2026 && rm go1.27.5.linux-amd64.tar.gz
-    export PATH=/home/linuxconsole2026/go/bin:$PATH
+    ydfs-install-go
+
+    export PATH=$HOME/go/bin:$PATH
     export GOPROXY=https://proxy.golang.org,direct
     export CGO_CPPFLAGS="${CPPFLAGS}"
     export CGO_CFLAGS="${CFLAGS}"
@@ -3050,7 +3096,7 @@ Cflags: -I${includedir}' > lua.pc
   		meson ../ --prefix=$PREFIX $LC_CONFIGURE_OPTS || exit 1
   fi
 
-  pwd | grep mate-control-center-1.28.2 && sed -i "s@/home/linuxconsole2026/x86_64/lib/libfontconfig.so@/home/linuxconsole2026/x86_64/lib/libfontconfig.so /home/linuxconsole2026/x86_64/lib/libfreetype.so@g" build.ninja
+  pwd | grep mate-control-center-1.28.2 && sed -i "s@$HOME/x86_64/lib/libfontconfig.so@$HOME/x86_64/lib/libfontconfig.so $HOME/x86_64/lib/libfreetype.so@g" build.ninja
 
   	# PYTHONPATH="" meson ../ --prefix=$PREFIX || exit 1
      	ninja || exit 1

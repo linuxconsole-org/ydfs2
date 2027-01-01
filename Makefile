@@ -232,6 +232,9 @@ multilib:
 busybox:
 	$(CMD) busybox-docker
 
+fast-linux:
+	$(CMD) fast-linux-docker
+
 linux:
 	$(CMD) linux-docker
 

@@ -26,11 +26,7 @@ services:
             DISTRONAME: "$DISTRONAME"
             SLEEPTIME: 1
         security_opt:
-            - seccomp:unconfined
-        deploy:
-            resources:
-              limits:
-                memory: 8G
+            - seccomp=unconfined
 
     ydfs2.12-fast64:
         build: docker
@@ -59,9 +55,4 @@ services:
             DISTRONAME: "$DISTRONAME"
             SLEEPTIME: 1
         security_opt:
-            - seccomp:unconfined
-        deploy:
-            resources:
-              limits:
-                memory: 8G
-
+            - seccomp=unconfined

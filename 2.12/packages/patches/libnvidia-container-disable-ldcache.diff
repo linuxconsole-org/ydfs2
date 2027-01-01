@@ -1,0 +1,34 @@
+diff --git a/src/cli/libnvc.c b/src/cli/libnvc.c
+index 64a138b..da948b2 100644
+--- a/src/cli/libnvc.c
++++ b/src/cli/libnvc.c
+@@ -152,7 +152,6 @@ load_libnvc_v1(void)
+         load_libnvc_func(driver_mount);
+         load_libnvc_func(error);
+         load_libnvc_func(init);
+-        load_libnvc_func(ldcache_update);
+         load_libnvc_func(shutdown);
+         load_libnvc_func(version);
+         load_libnvc_func(nvcaps_style);
+diff --git a/src/nvc_info.c b/src/nvc_info.c
+index 5242dd1..1cb2241 100644
+--- a/src/nvc_info.c
++++ b/src/nvc_info.c
+@@ -35,7 +35,6 @@
+ 
+ static int select_libraries(struct error *, void *, const char *, const char *, const char *);
+ static int select_wsl_libraries(struct error *, void *, const char *, const char *, const char *);
+-static int find_library_paths(struct error *, struct dxcore_context *, struct nvc_driver_info *, const char *, const char *, const char * const [], size_t);
+ static int find_binary_paths(struct error *, struct dxcore_context*, struct nvc_driver_info *, const char *, const char * const [], size_t);
+ static int find_path(struct error *, const char *, const char *, const char *, char **);
+ static int lookup_paths(struct error *, struct dxcore_context *, struct nvc_driver_info *, const char *, int32_t, const char *);
+@@ -405,9 +404,6 @@ lookup_libraries(struct error *err, struct dxcore_context *dxcore, struct nvc_dr
+         if (dxcore->initialized)
+                 ptr = array_append(ptr, dxcore_libs, nitems(dxcore_libs));
+ 
+-        if (find_library_paths(err, dxcore, info, root, ldcache, libs, (size_t)(ptr - libs)) < 0)
+-                return (-1);
+-
+         for (size_t i = 0; info->libs != NULL && i < info->nlibs; ++i) {
+                 if (info->libs[i] == NULL)
+                         log_warnf("missing library %s", libs[i]);
